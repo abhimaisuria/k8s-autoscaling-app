@@ -1,0 +1,5 @@
+# Docker Desktop only: its kubelet uses a self-signed certificate.
+# Do NOT use this on a real (cloud) cluster.
+- op: add
+  path: /spec/template/spec/containers/0/args/-
+  value: --kubelet-insecure-tls
